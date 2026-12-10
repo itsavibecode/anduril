@@ -212,6 +212,15 @@ def bump_updated_dates(text, today_iso):
     )
 
 
+def bump_last_updated(text, today_iso):
+    """Bump the LAST_UPDATED constant (shown in the header + footer) to today."""
+    return re.sub(
+        r'const LAST_UPDATED = "\d{4}-\d{2}-\d{2}";',
+        f'const LAST_UPDATED = "{today_iso}";',
+        text,
+    )
+
+
 def update_sitemap(today_iso):
     s = SITEMAP.read_text(encoding="utf-8")
     s2 = re.sub(r"<lastmod>[^<]*</lastmod>",
@@ -278,6 +287,7 @@ def main():
 
     # Step 2: bump 'Updated' dates on live links
     text = bump_updated_dates(text, today_iso)
+    text = bump_last_updated(text, today_iso)
 
     # Step 3: S-1 watch (informational only)
     probe_edgar_s1()

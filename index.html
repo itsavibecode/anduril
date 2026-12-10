@@ -115,10 +115,20 @@
     70% { box-shadow: 0 0 0 8px rgba(91,157,255,0); }
     100% { box-shadow: 0 0 0 0 rgba(91,157,255,0); }
   }
+  .ts-wrap { text-align: right; line-height: 1.2; }
+  .ts-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 2px;
+  }
   .ts {
     font-family: var(--mono);
     font-size: 12px;
-    color: var(--ink-faint);
+    font-weight: 500;
+    color: var(--ink-dim);
   }
 
   .hero {
@@ -788,7 +798,10 @@
       <span class="slash">/</span>
       <span class="sub">Tracker</span>
     </div>
-    <div class="ts" id="now-ts">&mdash;</div>
+    <div class="ts-wrap">
+      <div class="ts-label">Last updated</div>
+      <div class="ts" id="last-updated">&mdash;</div>
+    </div>
   </div>
 
   <section class="hero">
@@ -940,7 +953,7 @@
       <strong>Not investment advice, and not affiliated with Anduril.</strong> Anduril Industries is a private company and has <strong>not</strong> filed for an IPO. Everything here &mdash; the 2027+ window, valuation marks, and revenue figures &mdash; comes from public reporting (CNBC, TechCrunch, Reuters, Forge, Motley Fool) and management commentary, and is subject to change. There is no offer price, ticker, or exchange until Anduril files a public S-1.
     </div>
     <div class="meta">
-      <span class="version-badge">v0.2.0</span>
+      <span class="version-badge">v0.2.1</span>
       &copy; <span id="year"></span> &middot; built for you &middot; updated <span id="built"></span>
     </div>
   </footer>
@@ -1036,6 +1049,10 @@
   ];
   // AUTO:FILINGS:END
 
+  // AUTO:UPDATED:START — managed by .github/workflows/refresh-news.yml; the daily cron bumps this to its run date
+  const LAST_UPDATED = "2026-12-09";
+  // AUTO:UPDATED:END
+
   const $ = (id) => document.getElementById(id);
   const fmtDate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   const slug = (s) => String(s).toLowerCase()
@@ -1101,8 +1118,9 @@
     }
   }
 
-  function updateTs() {
-    $('now-ts').textContent = new Date().toISOString().replace('T',' ').substring(0,19) + ' UTC';
+  function showLastUpdated() {
+    const el = $('last-updated');
+    if (el) el.textContent = fmtDate(LAST_UPDATED);
   }
 
   function renderArticles() {
@@ -1291,8 +1309,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    updateTs();
-    setInterval(updateTs, 1000);
+    showLastUpdated();
     renderArticles();
     renderTimeline();
     renderFilings();
@@ -1305,7 +1322,7 @@
       r.addEventListener('change', () => { savePrefs(); refreshGcal(); }));
     refreshGcal();
     $('year').textContent = new Date().getFullYear();
-    $('built').textContent = new Date().toLocaleDateString();
+    $('built').textContent = fmtDate(LAST_UPDATED);
   });
 </script>
 

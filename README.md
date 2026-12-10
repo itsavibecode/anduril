@@ -85,6 +85,10 @@ exchange until a public S-1 is filed.
 
 ## Changelog
 
+### v0.2.1 — 2026-12-09 (header now shows a real "Last updated" date)
+- **The top-right timestamp was a live clock** showing the viewer's current time, which read as — but was not — a freshness date. It now shows an honest **"Last updated" label over the actual date the data was last refreshed**, so the page states its freshness instead of just the current time.
+- **The date is driven by a new `LAST_UPDATED` constant** that the daily refresh Action bumps on every run (same `AUTO:*` marker pattern as the news/filings blocks), so it stays accurate on its own. The footer "updated" date now reads from the same constant.
+
 ### v0.2.0 — 2026-10-20 (four-month catch-up: $90B tender, Fury production, 2027+ window)
 - **Hero window moved from "2026–27" to "2027+".** With no S-1 on EDGAR by late October, a 2026 listing is no longer possible, and CEO Brian Schimpf told CNBC in July the company is "not in a rush" and that a hype cycle is a bad time to debut. The page's whole point is honest framing, so the headline now says what the evidence says.
 - **Valuation mark is now $90B**, from the October 13 employee tender offer ($94.80/share, ~$1.3B cap, closes Nov 9). Price block, stat board, caption, meta tags and OG image all explain that this is a secondary buyback, not a priced round; the $61B Series H remains the last primary round, and the July Reuters report of ~$100B round talks is noted as unconfirmed.
